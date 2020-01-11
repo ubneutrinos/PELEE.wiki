@@ -3,6 +3,8 @@ Welcome to the PELEE wiki!
 
 ## SBNFit Ntuples
 
+Currently operating off branch `separateccpi0sample`.
+
 Macros for creating NTuples for SBNFit live in the `fileslimmer` subfolder.
 
 Instructions for running these macros:
@@ -10,6 +12,12 @@ Instructions for running these macros:
 2. Compile macro, after starting `ROOT`, via `.L slimmerXXX.C` with `XXX` specific to each macro.
 3. Run with `slimmerXXX("filename.root")` with the name of the file you wish to run on.
 4. Output will be found in the directory where input is, with the same name as the input file plus `_sbnfit.root`
+
+Weight branches:
+* `leeweight`: weight for nues to scale to MB-LEE model.
+* `weightSpline`: spline bug-fix weight.
+* `weightTune`: GENIEv3 MICROBOONE-TUNE (from external T2K data)
+* `weightSplineTimesTune`: product of bug-fix and tune weights. Both need to be applied so this is what you want to use.
 
 ### slimmerTruth
 
