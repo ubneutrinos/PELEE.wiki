@@ -17,6 +17,8 @@ for i,df in enumerate(df_v):
 
 ### Weights tips and tricks
 
+These items should already be incorporated in the code in this repository.
+
 1. For data/mc comparisons, MC needs to be scaled by both `weightSpline` and `weightTune`. Their product is stored as `weightSplineTimesTune`.
 2. For universes for flux systematics, again both factors need to be applied.
 3. For universes for genie xsec systematics, tune-weights are already applied, and one needs only scale by `weightSpline`.
