@@ -1,5 +1,8 @@
 Welcome to the PELEE wiki!
 
+
+Currently operating off branch `separateccpi0sample`.
+
 ### GENIE-TUNE
 
 Cuts applied in notebook to remove events with bad weights. 
@@ -20,9 +23,7 @@ for i,df in enumerate(df_v):
 3. For universes for genie xsec systematics, tune-weights are already applied, and one needs only scale by `weightSpline`.
 
 
-## SBNFit Ntuples
-
-Currently operating off branch `separateccpi0sample`.
+## SBNFit Ntuples:
 
 Macros for creating NTuples for SBNFit live in the `fileslimmer` subfolder.
 
