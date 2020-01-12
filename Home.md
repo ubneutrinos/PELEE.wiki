@@ -2,7 +2,7 @@ Welcome to the PELEE wiki!
 
 ### GENIE-TUNE
 
-Cuts applied in notebook to remove events with bad weights. Also, re-definition of `weightSpline` to include the `weightTune` scaling.
+Cuts applied in notebook to remove events with bad weights. 
 
 ```
 for i,df in enumerate(df_v):
@@ -12,6 +12,12 @@ for i,df in enumerate(df_v):
     df.loc[ df['weightTune'] > 100, 'weightTune' ] = 1.
     df['weightSpline']  = df['weightSpline']  * df['weightTune']
 ```
+
+### Weights tips and tricks
+
+1. For data/mc comparisons, MC needs to be scaled by both `weightSpline` and `weightTune`. Their product is stored as `weightSplineTimesTune`.
+2. For universes for flux systematics, again both factors need to be applied.
+3. For universes for genie xsec systematics, tune-weights are already applied, and one needs only scale by `weightSpline`.
 
 
 ## SBNFit Ntuples
