@@ -13,7 +13,6 @@ for i,df in enumerate(df_v):
     df.loc[ df['weightTune'] < 0, 'weightTune' ] = 1.
     df.loc[ df['weightTune'] == np.inf, 'weightTune' ] = 1.
     df.loc[ df['weightTune'] > 100, 'weightTune' ] = 1.
-    df['weightSpline']  = df['weightSpline']  * df['weightTune']
 ```
 
 ### Weights tips and tricks
