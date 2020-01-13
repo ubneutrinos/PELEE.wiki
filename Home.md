@@ -47,7 +47,9 @@ This macro copies basic information for truth-studies of correlations. The macro
 * On `nue`: make sure the line is commented out.
 
 
-### slimmer for selected events. This can be done by passing the slimmer macro a text file with run/subrun/event information. in the PELEE notebooks, this is done for all NTuples via:
+### slimmer for selections.
+
+This can be done by passing the slimmer macro a text file with run/subrun/event information. in the PELEE notebooks, this is done for all NTuples via:
 
 ```
 # create output files based on selection
