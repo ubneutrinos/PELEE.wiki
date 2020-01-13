@@ -47,6 +47,71 @@ This macro copies basic information for truth-studies of correlations. The macro
 * On `nue`: make sure the line is commented out.
 
 
+### slimmer for selected events. This can be done by passing the slimmer macro a text file with run/subrun/event information. in the PELEE notebooks, this is done for all NTuples via:
+
+```
+# create output files based on selection
+fname_v = [NUE,NU,PI0,NUE,EXT,BNB,DRT]
+
+for i,name in enumerate(fname_v):
+    if (i == 0):
+        continue # skip LEE event. This one will be done within SBNFit
+        
+    df = dfbdt_v[i]
+
+    fout = open(ls.ntuple_path+name+'.txt','w')
+    dfsel = df.query(QUERY)
+    print ('file %s has %i selected entries'%(name,dfsel.shape[0]))
+    for i,row in dfsel.iterrows():
+        run = row['run'].values[0]
+        sub = row['sub'].values[0]
+        evt = row['evt'].values[0]
+        fout.write('%i %i %i \n'%(run,sub,evt))
+    fout.close()
+```
+
+In the slimmer macro, this information is loaded and used as shown below:
+
+```
+  // load input text file with event/subrun/run                                                                                                                                                             
+  ifstream infile;
+  infile.open(textpath);
+
+  int runf,subf,evtf;
+
+  std::map<int,std::vector<int>> run_event_map;
+
+  // for text-file based selection                                                                                                                                                                          
+  // is this event in the text file of selected events?                                                                                                                                                     
+  infile.clear();
+  infile.seekg(0,ios::beg);
+  bool foundevent = false;
+  int nlines = 0;
+
+  while (1) {
+    if (!infile.good()) break;
+    nlines += 1;
+    infile >> runf >> subf >> evtf;
+    if (run_event_map.find(runf) == run_event_map.end()) {
+      std::vector<int> evt_v = {evtf};
+      run_event_map[runf] = evt_v;
+    }
+    else {
+      run_event_map[runf].push_back( evtf );
+    }
+  }
+
+```
+
+The events are then found in the map as the event loop through the NTuple is performed:
+
+```
+        // find in run/event map                                                                                                                                                                            
+        if (run_event_map.find(run) == run_event_map.end())
+          continue;
+
+```
+
 ### slimmer_nue
 
 ### slimmer_numu
