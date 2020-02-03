@@ -1,4 +1,4 @@
-These systematics are drawn in the plotter through the function `sys_err`:
+These systematics are drawn in the plotter through the function `sys_err` implemented by Roberto, which has been updated to account new file / sample formats.
 
 https://github.com/ubneutrinos/PELEE/blob/newmcfilteredsamples/plotter.py#L1334-L1400
 
