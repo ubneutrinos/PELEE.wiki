@@ -18,4 +18,12 @@ MC samples available for processing these variations are available at:
 
 `/uboone/data/users/davidc/searchingfornues/v08_00_00_33/cc0pinp/0131`
 
-These are only a subset of all samples, with remaining (mostly data) samples found in the `0109` folder.
+These are only a subset of all samples, with remaining (mostly data) samples found in the `0109` folder. The POT normalization for these samples can be found on the google spreadsheet under the `v33/0131` tab:
+
+https://docs.google.com/spreadsheets/d/1vdcm3FoYIF1XiS6qx4qTCbaTH79vu-Sb5j8dnqctaTM/edit?usp=sharing
+
+Example comparison w/o and w/ systematics:
+
+
+<img src="https://www.nevis.columbia.edu/~dcaratelli/showandtell/stat.png" width="348">
+<img src="https://www.nevis.columbia.edu/~dcaratelli/showandtell/fluxsyst.png" width="348">
