@@ -82,6 +82,8 @@ reco energy [GeV],WireMod X,WireMod YZ,SCE,WireMod angle YZ,WireMod Angle XZ,Rec
 1.45 - 1.55,0.1389,0.1069,0.1433,0.0752,0.1016,0.1079,0.0752,0.2700,
 ```
 
+### Producing Input for SBNFit, Plotter, and Tech-Note:
+
 The subsequent cell produces a plot of the fractional uncertainties per bin, as in the example below:
 
 ![presel](https://www.nevis.columbia.edu/~dcaratelli/showandtell/PreselCuts.png)
