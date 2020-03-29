@@ -17,7 +17,6 @@ fig, ax1, ax2 = my_plotter.plot_variable(
     #select_longest = True, #this is true by default in self._selection for '_v' vars
     detsys=detsys,
     title=XTIT,
-    #bins=asymm_bins,
     bins=BINS,
     range=RANGE,
 )[0:3]
