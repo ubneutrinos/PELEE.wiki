@@ -21,3 +21,43 @@ fig, ax1, ax2 = my_plotter.plot_variable(
     range=RANGE,
 )[0:3]
 ```
+
+### Calculating Detector Systematics
+
+This is done in the notebook `DetSystEvaluation.ipynb`. Detector systematic samples are found in the folder `/uboone/data/users/davidc/searchingfornues/v08_00_00_33/cc0pinp/`.
+
+Choose the sample you want to compute systematics for from the cell:
+
+```
+NUE = False
+PI0 = False
+NUMU = False
+CCmuCPiNoPi0 = False
+CCmuNoPi = False
+NCNoPi = False
+NCcPiNoPi0 = True
+```
+
+And make sure the appropriate files for each sample are available in your `ls.ntuple_path`.
+
+Choose the selection to be applied and for which systematics will be evaulated from the cell:
+
+```
+# Choose here which selection to apply
+
+SELECTION = "1eNpBDT"
+QUERY_CV = NpBoxCutQuery('CV',BDT=USEBDT)
+QUERY_VAR = NpBoxCutQuery('VAR',BDT=USEBDT)
+
+#SELECTION = "1eNpBox"
+#QUERY_CV = NpBoxCutQuery('CV',BDT=USEBDT)
+#QUERY_VAR = NpBoxCutQuery('VAR',BDT=USEBDT)
+
+#SELECTION = "Slice"
+#QUERY_CV = SliceQuery('CV')
+#QUERY_VAR = SliceQuery('VAR')
+
+#SELECTION = "Pi0Selection"
+#QUERY_CV = Pi0Query('CV')
+#QUERY_VAR = Pi0Query('VAR')
+```
