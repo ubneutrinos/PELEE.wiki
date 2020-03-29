@@ -62,7 +62,7 @@ QUERY_VAR = NpBoxCutQuery('VAR',BDT=USEBDT)
 #QUERY_VAR = Pi0Query('VAR')
 ```
 
-The notebook produces a text-file which contains estimated systematics for each variation, as well as the quadrature sum (excluding that obtained from the `Recombination` variation). An example output text-file is below:
+The notebook produces a text-file which contains estimated systematics for each variation, as well as the quadrature sum (excluding that obtained from the `Recombination` variation). The output text file is stored in the `ln.plots_path` path. An example output text-file is below:
 
 ```
 reco energy [GeV],WireMod X,WireMod YZ,SCE,WireMod angle YZ,WireMod Angle XZ,Recomb,WireMod dEdx,sum,
@@ -85,3 +85,5 @@ reco energy [GeV],WireMod X,WireMod YZ,SCE,WireMod angle YZ,WireMod Angle XZ,Rec
 The subsequent cell produces a plot of the fractional uncertainties per bin, as in the example below:
 
 ![presel](https://www.nevis.columbia.edu/~dcaratelli/showandtell/PreselCuts.png)
+
+A script in the repository: `scripts/getsyst.py`, which takes as input the text-file produced above and gives as output an array of the bin-by-bin quadrature systematic errors, which can then be fed into the `Plotter.ipynb` (see above). The script also produces a `.tex` file which stores the table of systematic uncertainties measured bin-by-bin which can be used to fill the TechNote.
