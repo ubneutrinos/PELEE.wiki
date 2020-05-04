@@ -15,3 +15,7 @@ OFFBEAM_POT = 'run_subrun_pot_off.txt'
 ONBEAM_FAR_POT  = 'run_subrun_pot_on_farsideband.txt'
 ONBEAM_NUMU_POT = 'run_subrun_pot_on_numu.txt'
 ```
+
+You can find such files on the GPVMs at:
+
+on-beam numu/pi0 POT file: `/uboone/data/users/davidc/searchingfornues/v08_00_00_41/cc0pinp/run_subrun_pot_on_numu.txt` with NTuple: `/uboone/data/users/davidc/searchingfornues/v08_00_00_41/cc0pinp/neutrinoselection_filt_C1_D2_E1_F_G1.root`
