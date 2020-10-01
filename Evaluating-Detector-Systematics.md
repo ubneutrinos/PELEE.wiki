@@ -41,34 +41,34 @@ if (loadnumus):
 
 Selecting a selction and the variables to plot: this is done in the block of code below. It is important that the selection query to be used is available in the `unblinding_far_sideband.py` script as this is needed in order to then draw systematics on plots with the `Plotter-Unified.ipynb` notebook. The selection query needs also to be defined in the file `detsysselections.py`. This is somewhat tricky since the query cannot be copy-pasted from `unblinding_far_sideband` due to the need to append `_CV` and `_VAR` to the query depending on whether the sample is from the CV or Det-Var file.
 
-```
-if (loadnues):
 
-    sdb_key = 'None'
-    pre_key = 'NP'
-    sel_key = 'NPBDT'
+`if (loadnues):`
 
-    QUERY_CV  = detsysselections.BDTCQ("CV")
-    QUERY_VAR = detsysselections.BDTCQ("VAR")
+    `sdb_key = 'None'`
+    `pre_key = 'NP'`
+    `sel_key = 'NPBDT'`
 
-if (loadnumus):    
+    `QUERY_CV  = detsysselections.BDTCQ("CV")`
+    `QUERY_VAR = detsysselections.BDTCQ("VAR")`
+
+`if (loadnumus):    `
     
-    sdb_key = 'None'
-    pre_key = 'NUMU'
-    sel_key = 'NUMU'
+    `sdb_key = 'None'`
+    `pre_key = 'NUMU'`
+    `sel_key = 'NUMU'`
 
-    QUERY_CV  = detsysselections.NUMUSEL("CV")
-    QUERY_VAR = detsysselections.NUMUSEL("VAR")
+    `QUERY_CV  = detsysselections.NUMUSEL("CV")`
+    `QUERY_VAR = detsysselections.NUMUSEL("VAR")`
 
-sideband = unblinding_far_sideband.sideband_categories[sdb_key]
-preselection = unblinding_far_sideband.preselection_categories[pre_key]
-sel =  unblinding_far_sideband.selection_categories[sel_key]
+`sideband = unblinding_far_sideband.sideband_categories[sdb_key]`
+`preselection = unblinding_far_sideband.preselection_categories[pre_key]`
+`sel =  unblinding_far_sideband.selection_categories[sel_key]`
 
-SAVEPATH = ls.main_path+'/detsys/'+'{}_{}_{}/'.format(sideband['dir'], preselection['dir'], sel['dir'])
+`SAVEPATH = ls.main_path+'/detsys/'+'{}_{}_{}/'.format(sideband['dir'], preselection['dir'], sel['dir'])`
 
-if not os.path.exists(SAVEPATH):
-    os.makedirs(SAVEPATH)
-```
+`if not os.path.exists(SAVEPATH):`
+    `os.makedirs(SAVEPATH)`
+
 
 Choosing what variables to assess systematics for: this is specified in the block below. Note that variables and bin ranges are also loaded directly from the `unblinding_far_sideband.py` script since these are the variables that we often plot for sideband validations. The variable list, and, importantly, binning, can however be modified. In order for the systematics to be properly loaded in the plotter notebook what is important is that (1) the selection query specified above is valid and (2) that systematics have been assessed for the appropriate variable.
 
