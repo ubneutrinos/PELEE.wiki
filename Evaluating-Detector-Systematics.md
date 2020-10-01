@@ -1,3 +1,5 @@
+### Assessing systematics
+
 Notebook name:
 
 `EvaluateDetSys.ipynb` [[link](https://github.com/ubneutrinos/PELEE/blob/newmcfilteredsamples/EvaluateDetSys.ipynb)]
@@ -67,3 +69,23 @@ SAVEPATH = ls.main_path+'/detsys/'+'{}_{}_{}/'.format(sideband['dir'], preselect
 if not os.path.exists(SAVEPATH):
     os.makedirs(SAVEPATH)
 ```
+
+Choosing what variables to assess systematics for: this is specified in the block below. Note that variables and bin ranges are also loaded directly from the `unblinding_far_sideband.py` script since these are the variables that we often plot for sideband validations. The variable list, and, importantly, binning, can however be modified. In order for the systematics to be properly loaded in the plotter notebook what is important is that (1) the selection query specified above is valid and (2) that systematics have been assessed for the appropriate variable.
+
+```
+if (loadnues):
+    plot_variables  = unblinding_far_sideband.kinematic_variables
+    plot_variables += unblinding_far_sideband.energy_variables
+    plot_variables += unblinding_far_sideband.bdt_common_variables_1eNp
+    plot_variables += unblinding_far_sideband.bdt_1enp_variables
+if (loadnumus):
+    plot_variables  = unblinding_far_sideband.numusel_variables
+```
+
+The outcome of this systematics evaluation will be three files at a path as the one specified below:
+
+`/data/searchingfornues/v08_00_00_43/0702/detsys/None_NUMU_NUMU/muon_theta_X.*`
+
+This path specifies the selection (`None_NUMU_NUMU`), the variable `muon_theta` (as defined in `load_data_run123.py`) and the detector variation (`X`). The files saved are a `.pdf` showing the impact of the variation on the selection and the correlation matrix, a `.txt` file with 1D diagonal errors, and a `_cov.txt` file with the full covariance matrix.
+
+### Plotting
