@@ -28,6 +28,7 @@ Which samples are loaded is determined by the block below. You may choose to omi
 ```
 DETVAR_N_V = ["X", "YZ", 'aYZ', "aXZ","dEdX","SCE","LYD","LYR","LYA"]
 DETVAR_S_V = [mcX,mcYZ,mcAYZ,mcAXZ,mcdEdX,mcSCE,mcLYD,mcLYR,mcLYA]
+```
 
 What variables are loaded in the DFs can also depend on the sample used / intended selection. Currently a choice between loading numu and nue variables is available. Variables are loaded with the same functions used in the `load_data_run123.py` script in order to guarantee consistency with the main plotting script. NOTE: recovery variables are not loaded for nue selections, because the recovery variables were not stored in currently available detector-variation samples.
 
@@ -42,32 +43,34 @@ if (loadnumus):
 Selecting a selction and the variables to plot: this is done in the block of code below. It is important that the selection query to be used is available in the `unblinding_far_sideband.py` script as this is needed in order to then draw systematics on plots with the `Plotter-Unified.ipynb` notebook. The selection query needs also to be defined in the file `detsysselections.py`. This is somewhat tricky since the query cannot be copy-pasted from `unblinding_far_sideband` due to the need to append `_CV` and `_VAR` to the query depending on whether the sample is from the CV or Det-Var file.
 
 
-`if (loadnues):`
+```
+if (loadnues):
 
-    `sdb_key = 'None'`
-    `pre_key = 'NP'`
-    `sel_key = 'NPBDT'`
+    sdb_key = 'None'
+    pre_key = 'NP'
+    sel_key = 'NPBDT'
 
-    `QUERY_CV  = detsysselections.BDTCQ("CV")`
-    `QUERY_VAR = detsysselections.BDTCQ("VAR")`
+    QUERY_CV  = detsysselections.BDTCQ("CV")
+    QUERY_VAR = detsysselections.BDTCQ("VAR")
 
-`if (loadnumus):    `
+if (loadnumus):    
     
-    `sdb_key = 'None'`
-    `pre_key = 'NUMU'`
-    `sel_key = 'NUMU'`
+    sdb_key = 'None'
+    pre_key = 'NUMU'
+    sel_key = 'NUMU'
 
-    `QUERY_CV  = detsysselections.NUMUSEL("CV")`
-    `QUERY_VAR = detsysselections.NUMUSEL("VAR")`
+    QUERY_CV  = detsysselections.NUMUSEL("CV")
+    QUERY_VAR = detsysselections.NUMUSEL("VAR")
+    
+sideband = unblinding_far_sideband.sideband_categories[sdb_key]
+preselection = unblinding_far_sideband.preselection_categories[pre_key]
+sel =  unblinding_far_sideband.selection_categories[sel_key]
 
-`sideband = unblinding_far_sideband.sideband_categories[sdb_key]`
-`preselection = unblinding_far_sideband.preselection_categories[pre_key]`
-`sel =  unblinding_far_sideband.selection_categories[sel_key]`
+SAVEPATH = ls.main_path+'/detsys/'+'{}_{}_{}/'.format(sideband['dir'], preselection['dir'], sel['dir'])
 
-`SAVEPATH = ls.main_path+'/detsys/'+'{}_{}_{}/'.format(sideband['dir'], preselection['dir'], sel['dir'])`
-
-`if not os.path.exists(SAVEPATH):`
-    `os.makedirs(SAVEPATH)`
+if not os.path.exists(SAVEPATH):
+    os.makedirs(SAVEPATH)
+```
 
 
 Choosing what variables to assess systematics for: this is specified in the block below. Note that variables and bin ranges are also loaded directly from the `unblinding_far_sideband.py` script since these are the variables that we often plot for sideband validations. The variable list, and, importantly, binning, can however be modified. In order for the systematics to be properly loaded in the plotter notebook what is important is that (1) the selection query specified above is valid and (2) that systematics have been assessed for the appropriate variable.
