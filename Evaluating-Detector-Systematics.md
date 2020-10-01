@@ -57,7 +57,7 @@ if (loadnumus):
 
     QUERY_CV  = detsysselections.NUMUSEL("CV")
     QUERY_VAR = detsysselections.NUMUSEL("VAR")
-    
+
 sideband = unblinding_far_sideband.sideband_categories[sdb_key]
 preselection = unblinding_far_sideband.preselection_categories[pre_key]
 sel =  unblinding_far_sideband.selection_categories[sel_key]
