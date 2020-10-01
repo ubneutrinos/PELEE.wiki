@@ -105,3 +105,5 @@ The first input specifies what samples systematics need to be assessed for. For 
 The second input specifies the path where systematics are stored. This can be produced in a similar fashion as done in the notebook used to assess the systematics:
 
 `DETSYSPATH = ls.ntuple_path+'/detsys/{}_{}_{}/'.format(sideband['dir'], preselection['dir'], sel['dir'])`
+
+It is important to note that the binning between the evaluated systematics and the plot being drawn do not need to match. The plotter scripts will automatically handle differences in binning by finding the systematics magnitude appropriate for each bin being plotted. If any bins are out of range with respect to the range used to assess systematics, currently the detector systematic for that bin will be set to 0. Systematics from each of the detector variations are added in quadrature.
