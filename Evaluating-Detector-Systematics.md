@@ -92,3 +92,16 @@ The outcome of this systematics evaluation will be three files at a path as the 
 This path specifies the selection (`None_NUMU_NUMU`), the variable `muon_theta` (as defined in `load_data_run123.py`) and the detector variation (`X`). The files saved are a `.pdf` showing the impact of the variation on the selection and the correlation matrix, a `.txt` file with 1D diagonal errors, and a `_cov.txt` file with the full covariance matrix.
 
 ### Plotting
+
+Once systematics are assessed and the appropriate `.txt` files are available, the input can be provided to the `Plotter-Unified.ipnb` notebook. This is done by specifying two optional inputs for the `plot_variable()` function:
+
+```
+detsys=DETSYS,
+DETSYSPATH=DETSYSPATH,
+```
+
+The first input specifies what samples systematics need to be assessed for. For example, one can specify `DETSYS = {"mc":True}` or `DETSYS = {"mc":True}` depending on whether the systematics should be associated to selected events coming from the generic BNB numu or intrinsic nue samples. Note that this specification is (a) done by sample and not process and (b) currently does not allow for flexibility in choosing different systematics / sample, since they are all taken from the same PATH (this is a feature that can be added). Provided the selection is pure enough, the impact of this approximation should be minor since each plot will be dominated by events from a single sample.
+
+The second input specifies the path where systematics are stored. This can be produced in a similar fashion as done in the notebook used to assess the systematics:
+
+`DETSYSPATH = ls.ntuple_path+'/detsys/{}_{}_{}/'.format(sideband['dir'], preselection['dir'], sel['dir'])`
