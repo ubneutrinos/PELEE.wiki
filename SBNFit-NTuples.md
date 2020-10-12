@@ -10,7 +10,10 @@ SBNFit NTuples go into sub-folders `/1eNp/`, `/1e0p/`, and `/numu/`.
 
 NTuple format:
 * `reco_e` : reconstructed neutrino energy in GeV
-* ``
+* `elecenergy` / `muonenergy` : energy of lepton in GeV.
+* `elecangle` / `muonangle` : angle of lepton. For muons this is the cosine, for electrons the radians.
+* `weightSplineTimesTune` : spline times tune weight.
+* `weightSplineTimesTuneTimesPi0` : spline times tune times pi0-scaling weight. Use this one!
 
 ### Detector systematics:
 
