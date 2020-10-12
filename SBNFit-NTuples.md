@@ -1,6 +1,8 @@
 This page refers to the latest v48 NTuples.
 
-### POT scaling. Full POT scaling details are available on the tab `v48/0928` of the PeLEE sample [google-sheet](https://docs.google.com/spreadsheets/d/1vdcm3FoYIF1XiS6qx4qTCbaTH79vu-Sb5j8dnqctaTM/edit?usp=sharing). The POT values for each sample are also reported below:
+### POT scaling. 
+
+Full POT scaling details are available on the tab `v48/0928` of the PeLEE sample [google-sheet](https://docs.google.com/spreadsheets/d/1vdcm3FoYIF1XiS6qx4qTCbaTH79vu-Sb5j8dnqctaTM/edit?usp=sharing). The POT values for each sample are also reported below:
 
 Scaling for nue samples:
 
