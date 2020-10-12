@@ -1,26 +1,20 @@
 This page refers to the latest v48 NTuples.
 
-### POT scaling. 
+### POT scaling & file location. 
 
 Full POT scaling details are available on the tab `v48/0928` of the PeLEE sample [google-sheet](https://docs.google.com/spreadsheets/d/1vdcm3FoYIF1XiS6qx4qTCbaTH79vu-Sb5j8dnqctaTM/edit?usp=sharing). The POT values for each sample are also reported below:
 
-Scaling for nue samples:
+Scaling for nue / numu samples:
 
-![nuepot](https://www.nevis.columbia.edu/~dcaratelli/showandtell/nuepot.png)
+![nuepot](https://www.nevis.columbia.edu/~dcaratelli/showandtell/pot.png)
 
-Scaling for numu Run3 samples:
-
-* `mc`: 1.34E+21 POT (weight: 0.159)
-* `dirt` : 3.28E+20 POT (weight: 0.649)
-* `nue` : 7.75E+22 POT (weight: 0.003)
-* `ext` : 198642758 triggers (weight: 0.257)
-* `data` : 2.13E+20 POT & 51090727 triggers
-
-### Code:
+### Code & file location:
 
 Parent directory: `/uboone/data/users/davidc/searchingfornues/v08_00_00_48/0928/SBNFit/`
 1eNp / 1e0p slimmer: `slimmer1eNp.C`. Numu slimmer: `slimmerNumu.C`
 SBNFit NTuples go into sub-folders `/1eNp/`, `/1e0p/`, and `/numu/`.
+
+NTuple files are, for 1eNp/1e0p: [`mc.root`,`nue.root`,`dirt.root`,`ncpi0.root`,`ccpi0.root`,`ncnopi.root`,`nccpi.root`,`ccnopi.root`,`ccnpi.root`,`ext.root`] and for numu: [`mc.root`,`nue.root`,`dirt.root`,`ext.root`,`data.root`]
 
 ### NTuple format:
 
