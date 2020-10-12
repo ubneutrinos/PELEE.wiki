@@ -1,4 +1,18 @@
-# v48 NTuples
+This page refers to the latest v48 NTuples.
+
+### POT scaling. Full POT scaling details are available on the tab `v48/0928` of the PeLEE sample [google-sheet](https://docs.google.com/spreadsheets/d/1vdcm3FoYIF1XiS6qx4qTCbaTH79vu-Sb5j8dnqctaTM/edit?usp=sharing). The POT values for each sample are also reported below:
+
+Scaling for nue samples:
+
+![nuepot](https://www.nevis.columbia.edu/~dcaratelli/showandtell/nuepot.png)
+
+Scaling for numu Run3 samples:
+
+* `mc`: 1.34E+21 POT (weight: 0.159)
+* `dirt` : 3.28E+20 POT (weight: 0.649)
+* `nue` : 7.75E+22 POT (weight: 0.003)
+* `ext` : 198642758 triggers (weight: 0.257)
+* `data` : 2.13E+20 POT & 51090727 triggers
 
 ### Code:
 
