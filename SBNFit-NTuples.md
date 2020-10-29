@@ -16,6 +16,8 @@ SBNFit NTuples go into sub-folders `/1eNp/`, `/1e0p/`, and `/numu/`.
 
 NTuple files are, for 1eNp/1e0p: [`mc.root`,`nue.root`,`dirt.root`,`ncpi0.root`,`ccpi0.root`,`ncnopi.root`,`nccpi.root`,`ccnopi.root`,`ccnpi.root`,`ext.root`] and for numu: [`mc.root`,`nue.root`,`dirt.root`,`ext.root`,`data.root`]
 
+Numu NTuples for the Run123 dataset are in the subfolder `/numuR123/`. Filenames are [`mc.root`,`dirt.root`,`ext.root`,`data.root`], with POT 6.79E20 and scaling factors of: `ext: 0.451`, `mc: 0.182`, `dirt: 1.313`.
+
 ### NTuple format:
 
 NTuple format:
