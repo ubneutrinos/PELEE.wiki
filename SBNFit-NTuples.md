@@ -12,7 +12,7 @@ Scaling for nue / numu samples:
 
 Parent directory: `/uboone/data/users/davidc/searchingfornues/v08_00_00_48/0928/SBNFit/`
 1eNp / 1e0p slimmer: `slimmer1eNp.C`. Numu slimmer: `slimmerNumu.C`
-SBNFit NTuples go into sub-folders `/1eNp/`, `/1e0p/`, and `/numu/`.
+SBNFit NTuples go into sub-folders `/1eNp_fullMC/`, `/1e0p_fullMC/`, and `/numu/`.
 
 NTuple files are, for 1eNp/1e0p: [`mc.root`,`nue.root`,`dirt.root`,`ncpi0.root`,`ccpi0.root`,`ncnopi.root`,`nccpi.root`,`ccnopi.root`,`ccnpi.root`,`ext.root`] and for numu: [`mc.root`,`nue.root`,`dirt.root`,`ext.root`,`data.root`]
 
