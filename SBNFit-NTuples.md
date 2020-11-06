@@ -6,7 +6,7 @@ Full POT scaling details are available on the tab `v48/0928` of the PeLEE sample
 
 Scaling for nue / numu samples:
 
-![nuepot](https://www.nevis.columbia.edu/~dcaratelli/showandtell/pot.png)
+![nuepot](https://www.nevis.columbia.edu/~dcaratelli/showandtell/pot_fullMC.png)
 
 ### Code & file location:
 
