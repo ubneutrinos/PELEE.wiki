@@ -109,7 +109,7 @@ tester_1eNp_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/sea
 ```
 root -l
 .L  tester_1e0p_unblinding_farsideband.cc
-tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN2_BLIND.root")
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN3_BLIND.root")
 tester_1e0p_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
 .q
 root -l
