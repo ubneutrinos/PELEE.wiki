@@ -31,9 +31,7 @@ Test (3): does every SIDEBAND event have a match in the BLIND file?
 FAIL -> run15018 not fund in BLIND file.
 FAIL -> not all events that pass the far-sideband cuts match one-to-one.
 SUMMARY: TEST FAILED...
-```
-
-ToDo: Giuseppe point to gpvm location of PeLEE (near+far) run-by-run sideband files. 
+``` 
 
 All four scripts are below and can be found in the folder `https://github.com/ubneutrinos/PELEE/tree/newmcfilteredsamples/fileslimmer`.
 
@@ -47,3 +45,89 @@ The following tests were performed on all four scripts as validation using the R
 1. Run with the same exact file for the SIDEBAND and BLIND inputs to check that the test PASSES.
 2. Remove from the file an event which passes the selection and save it as a copy. Use this file as the SIDEBAND test-file to check that the test FAILS when an event found in the BLIND file cannot be found in the SIDEBAND file.
 3. The inverse of the previous test, to verify that the test FAILS when an event is found in the SIDEBAND file but not in the BLIND file.
+
+Checks to be performed:
+
+### Run1 1e0p NTuple checks:
+
+```
+root -l
+.L  tester_1e0p_unblinding_farsideband.cc
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN1_BLIND.root")
+tester_1e0p_unblinding("/path/to/RUN1_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
+.q
+root -l
+.L  tester_1e0p_unblinding_signalopen.cc
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN1_BLIND.root")
+tester_1e0p_unblinding("/path/to/RUN1_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
+```
+
+### Run1 1eNp NTuple checks:
+
+```
+root -l
+.L  tester_1eNp_unblinding_farsideband.cc
+tester_1eNp_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1enp_near_sideband_skimmed.root","/path/to/RUN1_BLIND.root")
+tester_1eNp_unblinding("/path/to/RUN1_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1enp_near_sideband_skimmed.root")
+.q
+root -l
+.L  tester_1eNp_unblinding_signalopen.cc
+tester_1eNp_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1enp_near_sideband_skimmed.root","/path/to/RUN1_BLIND.root")
+tester_1eNp_unblinding("/path/to/RUN1_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run1_neutrinoselection_filt_1enp_near_sideband_skimmed.root")
+```
+
+### Run2 1e0p NTuple checks:
+
+```
+root -l
+.L  tester_1e0p_unblinding_farsideband.cc
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN2_BLIND.root")
+tester_1e0p_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
+.q
+root -l
+.L  tester_1e0p_unblinding_signalopen.cc
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN2_BLIND.root")
+tester_1e0p_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
+```
+
+### Run2 1eNp NTuple checks:
+
+```
+root -l
+.L  tester_1eNp_unblinding_farsideband.cc
+tester_1eNp_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1enp_near_sideband_skimmed.root","/path/to/RUN2_BLIND.root")
+tester_1eNp_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1enp_near_sideband_skimmed.root")
+.q
+root -l
+.L  tester_1eNp_unblinding_signalopen.cc
+tester_1eNp_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1enp_near_sideband_skimmed.root","/path/to/RUN2_BLIND.root")
+tester_1eNp_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run2_neutrinoselection_filt_1enp_near_sideband_skimmed.root")
+```
+
+### Run3 1e0p NTuple checks:
+
+```
+root -l
+.L  tester_1e0p_unblinding_farsideband.cc
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN2_BLIND.root")
+tester_1e0p_unblinding("/path/to/RUN2_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
+.q
+root -l
+.L  tester_1e0p_unblinding_signalopen.cc
+tester_1e0p_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root","/path/to/RUN3_BLIND.root")
+tester_1e0p_unblinding("/path/to/RUN3_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1e0p_near_sideband_skimmed.root")
+```
+
+### Run3 1eNp NTuple checks:
+
+```
+root -l
+.L  tester_1eNp_unblinding_farsideband.cc
+tester_1eNp_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1enp_near_sideband_skimmed.root","/path/to/RUN3_BLIND.root")
+tester_1eNp_unblinding("/path/to/RUN3_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1enp_near_sideband_skimmed.root")
+.q
+root -l
+.L  tester_1eNp_unblinding_signalopen.cc
+tester_1eNp_unblinding("/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1enp_near_sideband_skimmed.root","/path/to/RUN3_BLIND.root")
+tester_1eNp_unblinding("/path/to/RUN3_BLIND.root","/uboone/data/users/cerati/searchingfornues/pelee_sideband_near/run3_neutrinoselection_filt_1enp_near_sideband_skimmed.root")
+```
