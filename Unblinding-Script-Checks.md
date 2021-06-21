@@ -33,9 +33,17 @@ FAIL -> not all events that pass the far-sideband cuts match one-to-one.
 SUMMARY: TEST FAILED...
 ```
 
-ToDo: Giuseppe point to gpvm location of PeLEE (near+far) run-by-run sideband files.
+ToDo: Giuseppe point to gpvm location of PeLEE (near+far) run-by-run sideband files. 
+
+All four scripts are below and can be found in the folder `https://github.com/ubneutrinos/PELEE/tree/newmcfilteredsamples/fileslimmer`.
 
 1. `tester_1eNp_unblinding_farsideband.cc`
 2. `tester_1eNp_unblinding_signalopen.cc`
 3. `tester_1e0p_unblinding_farsideband.cc`
 4. `tester_1e0p_unblinding_signalopen.cc`
+
+The following tests were performed on all four scripts as validation using the Run3 1e19 open-data:
+
+1. Run with the same exact file for the SIDEBAND and BLIND inputs to check that the test PASSES.
+2. Remove from the file an event which passes the selection and save it as a copy. Use this file as the SIDEBAND test-file to check that the test FAILS when an event found in the BLIND file cannot be found in the SIDEBAND file.
+3. The inverse of the previous test, to verify that the test FAILS when an event is found in the SIDEBAND file but not in the BLIND file.
