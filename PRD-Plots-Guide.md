@@ -19,7 +19,7 @@ Note: check that `plt.savefig()` command is commented out if you are trying to s
 * Fig. 13b (proton energy)
 
 `SystematicsSummary.ipynb`:
-* 10 (systematics summary)
+* Fig. 10 (systematics summary)
 
 `Plotter-Unified-NuMu.ipynb`:
 * Fig. 4 (numu Ereco spectrum)
